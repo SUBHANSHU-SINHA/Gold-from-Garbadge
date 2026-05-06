@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green TALKS - Nature Chat Group</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <style>
+        .chat-container {
+            height: calc(100vh - 130px);
+        }
+        .message-input {
+            resize: none;
+        }
+        .message-input:focus {
+            outline: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-10">
+        <div class="flex items-center p-4 border-b">
+            <div class="flex items-center">
+                <i data-feather="users" class="text-green-600 mr-2"></i>
+                <h1 class="text-xl font-semibold">Nature Revolution</h1>
+            </div>
+            <div class="ml-auto flex space-x-4">
+                <button class="text-gray-500 hover:text-gray-700">
+                    <i data-feather="search"></i>
+                </button>
+                <button class="text-gray-500 hover:text-gray-700">
+                    <i data-feather="more-vertical"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Chat Container -->
+    <div class="chat-container overflow-y-auto p-4 bg-gray-50">
+        <!-- Date Divider -->
+        <div class="flex justify-center mb-4">
+            <span class="bg-white text-xs text-gray-500 px-2 py-1 rounded-full">Today</span>
+        </div>
+
+        <!-- Sample Messages -->
+        <div class="space-y-3">
+            <!-- Welcome Message -->
+            <div class="flex justify-center">
+                <div class="bg-green-50 p-2 rounded-lg">
+                    <p class="text-xs text-green-800 text-center">Welcome to Nature Revolution! Chat with fellow eco-warriors about protecting our planet.</p>
+                </div>
+            </div>
+
+            <!-- Received Message -->
+            <div class="flex items-start">
+                <img src="http://static.photos/people/200x200/1" alt="User" class="w-8 h-8 rounded-full mr-2">
+                <div class="max-w-xs">
+                    <div class="bg-white p-3 rounded-lg rounded-tl-none shadow-sm">
+                        <p class="text-sm">The nature revolution starts with us! Just planted 50 trees in my neighborhood 🌱</p>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">10:30 AM</p>
+                </div>
+            </div>
+
+            <!-- Sent Message -->
+            <div class="flex justify-end">
+                <div class="max-w-xs">
+                    <div class="bg-green-100 p-3 rounded-lg rounded-tr-none shadow-sm">
+                        <p class="text-sm">Amazing! How can I join the movement?</p>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1 text-right">10:32 AM</p>
+                </div>
+            </div>
+
+            <!-- Received Message -->
+            <div class="flex items-start">
+                <img src="http://static.photos/people/200x200/2" alt="User" class="w-8 h-8 rounded-full mr-2">
+                <div class="max-w-xs">
+                    <div class="bg-white p-3 rounded-lg rounded-tl-none shadow-sm">
+                        <p class="text-sm">Start small - reduce plastic, plant native species, join local cleanups. Every action counts!</p>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">10:35 AM</p>
+                </div>
+            </div>
+
+            <!-- New Message Indicator -->
+            <div class="flex justify-center mb-4">
+                <span class="bg-white text-xs text-gray-500 px-2 py-1 rounded-full">New Messages</span>
+            </div>
+
+            <!-- Received Message -->
+            <div class="flex items-start">
+                <img src="http://static.photos/people/200x200/3" alt="User" class="w-8 h-8 rounded-full mr-2">
+                <div class="max-w-xs">
+                    <div class="bg-white p-3 rounded-lg rounded-tl-none shadow-sm">
+                        <p class="text-sm">Our revolution grows stronger each day! Tomorrow we're protesting deforestation at city hall. Join us!</p>
+                    </div>
+                    <p class="text-xs text-gray-500 mt-1">10:38 AM</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Input -->
+    <div class="bg-white p-3 border-t sticky bottom-0">
+        <div class="flex items-center">
+            <button class="text-gray-500 hover:text-gray-700 mx-2">
+                <i data-feather="plus"></i>
+            </button>
+            <div class="flex-grow bg-gray-100 rounded-full px-4 py-2">
+                <textarea 
+                    class="message-input bg-transparent w-full text-sm border-none focus:ring-0" 
+                    placeholder="Type a message"
+                    rows="1"
+                ></textarea>
+            </div>
+            <button class="text-gray-500 hover:text-gray-700 mx-2">
+                <i data-feather="mic"></i>
+            </button>
+            <button class="bg-green-600 text-white rounded-full p-2 ml-2">
+                <i data-feather="send" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        feather.replace();
+        
+        // Auto-resize textarea
+        const textarea = document.querySelector('.message-input');
+        textarea.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = (this.scrollHeight) + 'px';
+        });
+
+        // Simple message sending
+        document.querySelector('button[data-feather="send"]').addEventListener('click', sendMessage);
+        
+        function sendMessage() {
+            const message = textarea.value.trim();
+            if (message) {
+                // Disable input while "sending"
+                textarea.disabled = true;
+                const sendBtn = document.querySelector('button[data-feather="send"]');
+                sendBtn.innerHTML = '<i data-feather="loader" class="w-4 h-4 animate-spin"></i>';
+                feather.replace();
+                
+                // Simulate network delay
+                setTimeout(() => {
+                    const chatContainer = document.querySelector('.chat-container');
+                    const now = new Date();
+                    const timeString = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                    
+                    const newMessage = `
+                        <div class="flex justify-end">
+                            <div class="max-w-xs">
+                                <div class="bg-green-100 p-3 rounded-lg rounded-tr-none shadow-sm">
+                                    <p class="text-sm">${message}</p>
+                                </div>
+                                <p class="text-xs text-gray-500 mt-1 text-right">${timeString}</p>
+                            </div>
+                        </div>
+                    `;
+                    chatContainer.insertAdjacentHTML('beforeend', newMessage);
+                    textarea.value = '';
+                    textarea.style.height = 'auto';
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                    
+                    // Re-enable input
+                    textarea.disabled = false;
+                    sendBtn.innerHTML = '<i data-feather="send" class="w-4 h-4"></i>';
+                    feather.replace();
+                    textarea.focus();
+                }, 500); // Simulate network delay
+            }
+        }
+
+        // Send message on Enter key (but allow Shift+Enter for new lines)
+        textarea.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // Focus input on page load
+        textarea.focus();
+    </script>
+</body>
+</html>
